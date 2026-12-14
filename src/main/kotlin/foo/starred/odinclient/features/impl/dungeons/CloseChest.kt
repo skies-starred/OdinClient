@@ -58,13 +58,11 @@ object CloseChest : Module(
         AUTO, ANY_KEY
     }
 
-    //~ if >= 26.2 '"Auto", arrayListOf("Auto", "Any Key")' -> 'Mode.AUTO'
-    private val mode by SelectorSetting("Mode", "Auto", arrayListOf("Auto", "Any Key"), desc = "The mode to use.")
+    private val mode by SelectorSetting("Mode", Mode.AUTO, desc = "The mode to use.")
 
     init {
         onReceive<ClientboundOpenScreenPacket> {
-            //~ if >= 26.2 'mode != 0' -> 'mode != Mode.AUTO'
-            if (mode != 0) return@onReceive
+            if (mode != Mode.AUTO) return@onReceive
             if (!DungeonUtils.inDungeons) return@onReceive
             if (!title.string.noControlCodes.equalsOneOf("Chest", "Large Chest")) return@onReceive
 
@@ -87,8 +85,7 @@ object CloseChest : Module(
     }
 
     private fun handleInput(screen: Screen?) {
-        //~ if >= 26.2 'mode != 1' -> 'mode != Mode.ANY_KEY'
-        if (mode != 1) return
+        if (mode != Mode.ANY_KEY) return
         val screen = screen as? ContainerScreen? ?: return
         if (screen.title.string.noControlCodes.equalsOneOf("Chest", "Large Chest")) client.player?.closeContainer()
     }

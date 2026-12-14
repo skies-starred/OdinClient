@@ -1,5 +1,4 @@
-//? >= 26.2 {
-/*package foo.starred.odinclient.mixin.mixins;
+package foo.starred.odinclient.mixin.mixins;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -21,4 +20,3 @@ public class LevelExtractorMixin {
         return outline != null ? outline : original.call(instance, level, pos, context);
     }
 }
-*///? }

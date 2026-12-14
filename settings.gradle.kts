@@ -15,8 +15,8 @@ plugins {
 }
 
 stonecutter.create(rootProject) {
-    setup("26.1", "26.2", "26.3")
-    vcsVersion = "26.1"
+    setup("26.2", "26.3")
+    vcsVersion = "26.2"
 }
 
 fun TreeBuilder.setup(vararg versions: String) {

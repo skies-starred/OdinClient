@@ -47,6 +47,7 @@ import com.odtheking.odin.utils.Color.Companion.withAlpha
 import com.odtheking.odin.utils.Colors
 import com.odtheking.odin.utils.alert
 import com.odtheking.odin.utils.equalsOneOf
+import com.odtheking.odin.utils.render.BoxStyle
 import com.odtheking.odin.utils.render.drawStyledBox
 import com.odtheking.odin.utils.skyblock.dungeon.DungeonUtils
 import foo.starred.kontext.abstraction.client.extension.client
@@ -55,9 +56,6 @@ import net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.decoration.ArmorStand
 import net.minecraft.world.phys.AABB
-
-//? if >= 26.2
-//import com.odtheking.odin.utils.render.BoxStyle
 
 object DoorHighlight : Module(
     name = "Door Highlight (C)",
@@ -107,8 +105,7 @@ object DoorHighlight : Module(
             if (announceKeySpawn) alert("§${currentKey?.colorCode}${entity.name.string}§7 spawned!")
         }
 
-        //~ if >= 26.2 'RenderEvent.Extract' -> 'RenderExtractEvent'
-        on<RenderEvent.Extract> {
+        on<RenderExtractEvent> {
             if (!DungeonUtils.inClear) return@on
 
             DungeonScan.doors.forEach { (_, door) ->
@@ -124,8 +121,7 @@ object DoorHighlight : Module(
                     DoorType.Blood -> bloodKey
                     else -> false
                 }
-                //~ if >= 26.2 '2' -> 'BoxStyle.FILLED_OUTLINE'
-                drawStyledBox(box, if (isOpenable) openableColor else doorHighlightColor, 2, false)
+                drawStyledBox(box, if (isOpenable) openableColor else doorHighlightColor, BoxStyle.FILLED_OUTLINE, false)
             }
 
             if (currentKey == null || currentKey?.entity == null) return@on
@@ -135,8 +131,7 @@ object DoorHighlight : Module(
                     return@on
                 }
                 val position = keyType.entity?.position() ?: return@on
-                //~ if >= 26.2 '2' -> 'BoxStyle.FILLED_OUTLINE'
-                drawStyledBox(AABB.unitCubeFromLowerCorner(position.add(-0.5, 1.0, -0.5)), keyType.color(), 2, depthCheck)
+                drawStyledBox(AABB.unitCubeFromLowerCorner(position.add(-0.5, 1.0, -0.5)), keyType.color(), BoxStyle.FILLED_OUTLINE, depthCheck)
             }
         }
 

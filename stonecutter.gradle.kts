@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.loom) apply false
 }
 
-stonecutter active "26.1"
+stonecutter active "26.2"
 
 val mod = extensions.getByType<VersionCatalogsExtension>().named("mod")
 

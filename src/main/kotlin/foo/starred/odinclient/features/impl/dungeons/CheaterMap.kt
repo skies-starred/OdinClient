@@ -23,8 +23,7 @@ object CheaterMap : Module(
     private val _showRooms by BooleanSetting("Show hidden rooms", true, desc = "Shows hidden rooms.")
     private val _darken by BooleanSetting("Darken tiles", true, desc = "Darken hidden rooms and doors.")
     private val _names by BooleanSetting("Show names", true, desc = "Show names for hidden rooms and rooms that haven't been walked into.")
-    //~ if >= 26.2 '0.0, 1.0' -> '0.0..1.0'
-    val darkenFactor by NumberSetting("Darken factor", 0.6, 0.0, 1.0, 0.1, desc = "Darken factor.")
+    val darkenFactor by NumberSetting("Darken factor", 0.6, 0.0..1.0, 0.1, desc = "Darken factor.")
 
     @JvmStatic
     val showRooms: Boolean
@@ -56,8 +55,7 @@ object CheaterMap : Module(
 
         val type = when (chunk.getBlockState(BlockPos(x1, 69, y1)).block) {
             Blocks.COAL_BLOCK -> DoorType.Wither
-            //~ if >= 26.2 'RED_TERRACOTTA' -> 'DYED_TERRACOTTA.red()'
-            Blocks.RED_TERRACOTTA -> DoorType.Blood
+            Blocks.DYED_TERRACOTTA.red() -> DoorType.Blood
             else -> DoorType.Normal
         }
 

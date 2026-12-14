@@ -101,8 +101,7 @@ object LividSolver : Module(
             }
         }
 
-        //~ if >= 26.2 'RenderEvent.Extract' -> 'RenderExtractEvent'
-        on<RenderEvent.Extract> {
+        on<RenderExtractEvent> {
             if (!DungeonUtils.inBoss || !DungeonUtils.isFloor(5)) return@on
             currentLivid.entity?.let {
                 drawWireFrameBox(it.boundingBox, currentLivid.color, 8f, depthCheck)
@@ -123,24 +122,15 @@ object LividSolver : Module(
     }
 
     private enum class Livid(val entityName: String, val colorCode: Char, val color: Color, val wool: Block) {
-        //~ if >= 26.2 'WHITE_WOOL' -> 'WOOL.white()'
-        VENDETTA("Vendetta", 'f', Colors.WHITE, Blocks.WHITE_WOOL),
-        //~ if >= 26.2 'MAGENTA_WOOL' -> 'WOOL.magenta()'
-        CROSSED("Crossed", 'd', Colors.MINECRAFT_DARK_PURPLE, Blocks.MAGENTA_WOOL),
-        //~ if >= 26.2 'YELLOW_WOOL' -> 'WOOL.yellow()'
-        ARCADE("Arcade", 'e', Colors.MINECRAFT_YELLOW, Blocks.YELLOW_WOOL),
-        //~ if >= 26.2 'LIME_WOOL' -> 'WOOL.lime()'
-        SMILE("Smile", 'a', Colors.MINECRAFT_GREEN, Blocks.LIME_WOOL),
-        //~ if >= 26.2 'GRAY_WOOL' -> 'WOOL.gray()'
-        DOCTOR("Doctor", '7', Colors.MINECRAFT_GRAY, Blocks.GRAY_WOOL),
-        //~ if >= 26.2 'PURPLE_WOOL' -> 'WOOL.purple()'
-        PURPLE("Purple", '5', Colors.MINECRAFT_DARK_PURPLE, Blocks.PURPLE_WOOL),
-        //~ if >= 26.2 'BLUE_WOOL' -> 'WOOL.blue()'
-        SCREAM("Scream", '9', Colors.MINECRAFT_BLUE, Blocks.BLUE_WOOL),
-        //~ if >= 26.2 'GREEN_WOOL' -> 'WOOL.green()'
-        FROG("Frog", '2', Colors.MINECRAFT_DARK_GREEN, Blocks.GREEN_WOOL),
-        //~ if >= 26.2 'RED_WOOL' -> 'WOOL.red()'
-        HOCKEY("Hockey", 'c', Colors.MINECRAFT_RED, Blocks.RED_WOOL);
+        VENDETTA("Vendetta", 'f', Colors.WHITE, Blocks.WOOL.white()),
+        CROSSED("Crossed", 'd', Colors.MINECRAFT_DARK_PURPLE, Blocks.WOOL.magenta()),
+        ARCADE("Arcade", 'e', Colors.MINECRAFT_YELLOW, Blocks.WOOL.yellow()),
+        SMILE("Smile", 'a', Colors.MINECRAFT_GREEN, Blocks.WOOL.lime()),
+        DOCTOR("Doctor", '7', Colors.MINECRAFT_GRAY, Blocks.WOOL.gray()),
+        PURPLE("Purple", '5', Colors.MINECRAFT_DARK_PURPLE, Blocks.WOOL.purple()),
+        SCREAM("Scream", '9', Colors.MINECRAFT_BLUE, Blocks.WOOL.blue()),
+        FROG("Frog", '2', Colors.MINECRAFT_DARK_GREEN, Blocks.WOOL.green()),
+        HOCKEY("Hockey", 'c', Colors.MINECRAFT_RED, Blocks.WOOL.red());
 
         var entity: Player? = null
     }

@@ -23,13 +23,10 @@ object AutoExperiments : Module(
     description = "Automatically click on the Chronomatron and Ultrasequencer experiments.",
     category = OdinClientCategory.CHEATS
 ) {
-    //~ if >= 26.2 '100, 1000' -> '100..1000'
-    private val clickDelay by NumberSetting("Click Delay", 200, 100, 1000, 10, unit = "ms", desc = "Time in ms between automatic test clicks.")
-    //~ if >= 26.2 '0, 1000' -> '0..1000'
-    private val delayVariety by NumberSetting("Delay variety", 50, 0, 1000, 10, unit = "ms", desc = "Variance in delays")
+    private val clickDelay by NumberSetting("Click Delay", 200, 100..1000, 10, unit = "ms", desc = "Time in ms between automatic test clicks.")
+    private val delayVariety by NumberSetting("Delay variety", 50, 0..1000, 10, unit = "ms", desc = "Variance in delays")
     private val autoClose by BooleanSetting("Auto Close", true, desc = "Automatically close the GUI after completing the experiment.")
-    //~ if >= 26.2 '0, 3' -> '0..3'
-    private val serumCount by NumberSetting("Serum Count", 0, 0, 3, 1, desc = "Consumed Metaphysical Serum count.")
+    private val serumCount by NumberSetting("Serum Count", 0, 0..3, 1, desc = "Consumed Metaphysical Serum count.")
     private val getMaxXp by BooleanSetting("Get Max XP", false, desc = "Solve Chronomatron to 15 and Ultrasequencer to 20 for max XP.")
 
     private var handler: ExperimentHandler? = null

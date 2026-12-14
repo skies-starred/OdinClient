@@ -34,8 +34,7 @@
 
 package foo.starred.odinclient.features.impl.general
 
-//~ if >= 26.2 'Setting' -> 'RenderableSetting'
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.ColorSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
@@ -75,14 +74,10 @@ object Trajectories : Module(
     private val boxes by BooleanSetting("Show Boxes", true, desc = "Shows boxes displaying where arrows or pearls will hit.")
     private val entities by BooleanSetting("Show Entities", true, desc = "Show boxes highlighting entities which the arrows will hit.")
     private val lines by BooleanSetting("Show Lines", true, desc = "Shows the trajectory as a line.")
-    //~ if >= 26.2 '1, 120' -> '1..120'
-    private val range by NumberSetting("Solver Range", 30, 1, 120, 1, desc = "How many ticks are simulated.")
-    //~ if >= 26.2 '0.1f, 5.0' -> '0.1..5.0'
-    private val width by NumberSetting("Line Width", 1f, 0.1f, 5.0, 0.1f, desc = "The width of the line.")
-    //~ if >= 26.2 '0.1f, 5.0' -> '0.1..5.0'
-    private val planeSize by NumberSetting("Plane Size", 2f, 0.1f, 5.0, 0.1f, desc = "The size of the plane.").withDependency { plane }
-    //~ if >= 26.2 '0.5f, 3.0f' -> '0.5..3.0'
-    private val boxSize by NumberSetting("Box Size", 0.5f, 0.5f, 3.0f, 0.1f, desc = "The size of the box.").withDependency { boxes }
+    private val range by NumberSetting("Solver Range", 30, 1..120, 1, desc = "How many ticks are simulated.")
+    private val width by NumberSetting("Line Width", 1f, 0.1..5.0, 0.1f, desc = "The width of the line.")
+    private val planeSize by NumberSetting("Plane Size", 2f, 0.1..5.0, 0.1f, desc = "The size of the plane.").withDependency { plane }
+    private val boxSize by NumberSetting("Box Size", 0.5f, 0.5..3.0, 0.1f, desc = "The size of the box.").withDependency { boxes }
     private val color by ColorSetting("Color", Colors.MINECRAFT_DARK_AQUA, true, desc = "The color of the trajectory.")
     private val depth by BooleanSetting("Depth Check", true, desc = "Whether or not to depth check the trajectory.")
 
@@ -103,8 +98,7 @@ object Trajectories : Module(
             if ((lastCharge - charge) > 1f) lastCharge = charge
         }
 
-        //~ if >= 26.2 'RenderEvent.Extract' -> 'RenderExtractEvent'
-        on<RenderEvent.Extract> {
+        on<RenderExtractEvent> {
             entityRenderQueue.clear()
             boxRenderQueue.clear()
             pearlImpactPos = null
@@ -208,8 +202,7 @@ object Trajectories : Module(
         return lines to rayTraceHit
     }
 
-    //~ if >= 26.2 'RenderEvent.Extract' -> 'RenderExtractEvent'
-    private fun RenderEvent.Extract.drawPlaneCollision(hit: BlockHitResult) {
+    private fun RenderExtractEvent.drawPlaneCollision(hit: BlockHitResult) {
         val (vec1, vec2) = when (hit.direction) {
             Direction.DOWN, Direction.UP -> hit.location.addVec(-0.15 * planeSize, -0.02, -0.15 * planeSize) to hit.location.addVec(0.15 * planeSize, 0.02, 0.15 * planeSize)
             Direction.NORTH, Direction.SOUTH -> hit.location.addVec(-0.15 * planeSize, -0.15 * planeSize, -0.02) to hit.location.addVec(0.15 * planeSize, 0.15 * planeSize, 0.02)
@@ -219,8 +212,7 @@ object Trajectories : Module(
         drawFilledBox(AABB(vec1.x, vec1.y, vec1.z, vec2.x, vec2.y, vec2.z), color.multiplyAlpha(0.5f), depth)
     }
 
-    //~ if >= 26.2 'RenderEvent.Extract' -> 'RenderExtractEvent'
-    private fun RenderEvent.Extract.drawCollisionBoxes(isPearl: Boolean) {
+    private fun RenderExtractEvent.drawCollisionBoxes(isPearl: Boolean) {
         if (isPearl) {
             pearlImpactPos?.let { aabb ->
                 drawWireFrameBox(aabb, color, width, depth)

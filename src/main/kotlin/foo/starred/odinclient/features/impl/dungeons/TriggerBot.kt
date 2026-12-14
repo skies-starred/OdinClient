@@ -1,7 +1,6 @@
 package foo.starred.odinclient.features.impl.dungeons
 
-//~ if >= 26.2 'Setting' -> 'RenderableSetting'
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.DropdownSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
@@ -14,8 +13,8 @@ import com.odtheking.odin.utils.skyblock.dungeon.DungeonUtils
 import com.odtheking.odin.utils.skyblock.dungeon.M7Phases
 import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.abstraction.gui.MinecraftGui
-import foo.starred.odinclient.events.TickStartEvent
 import foo.starred.odinclient.api.category.OdinClientCategory
+import foo.starred.odinclient.events.TickStartEvent
 import foo.starred.odinclient.utils.rightClick
 import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal
@@ -28,17 +27,14 @@ object TriggerBot : Module(
     description = "Trigger bots for things!",
     category = OdinClientCategory.CHEATS
 ) {
-    //~ if >= 26.2 'false)' -> 'false, desc = "Crystal triggerbot")'
-    private val crystalDropdown by DropdownSetting("Crystal Dropdown", false)
+    private val crystalDropdown by DropdownSetting("Crystal Dropdown", false, desc = "Crystal triggerbot")
     private val crystal by BooleanSetting("Crystal", false, desc = "Automatically takes and places crystals.").withDependency { crystalDropdown }
     private val take by BooleanSetting("Take", true, desc = "Takes crystals.").withDependency { crystal && crystalDropdown }
     private val place by BooleanSetting("Place", true, desc = "Places crystals.").withDependency { crystal && crystalDropdown }
 
-    //~ if >= 26.2 'false)' -> 'false, desc = "Secret triggerbot")'
-    private val secretDropdown by DropdownSetting("Secret Dropdown", false)
+    private val secretDropdown by DropdownSetting("Secret Dropdown", false, desc = "Secret triggerbot")
     private val secret by BooleanSetting("Secret", false, desc = "Automatically clicks secrets.").withDependency { secretDropdown }
-    //~ if >= 26.2 '0, 1000' -> '0..1000'
-    private val delay by NumberSetting("Delay", 200L, 0, 1000, unit = "ms", desc = "The delay between each click.").withDependency { secret && secretDropdown }
+    private val delay by NumberSetting("Delay", 200L, 0..1000, unit = "ms", desc = "The delay between each click.").withDependency { secret && secretDropdown }
 
     private var click = 0L
     private var click0 = 0L

@@ -1,7 +1,6 @@
 package foo.starred.odinclient.features.impl.dungeons
 
-//~ if >= 26.2 'Setting' -> 'RenderableSetting'
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
 import com.odtheking.odin.events.core.on
@@ -23,15 +22,11 @@ object AutoSuperboom : Module(
     description = "Automatically swaps to superboom when you click a breakable wall!",
     category = OdinClientCategory.CHEATS
 ) {
-    //~ if >= 26.2 '1, 5' -> '1..5'
-    private val minDelay by NumberSetting("Minimum delay", 1, 1, 5, unit = "ticks", desc = "The minimum delay for swapping.")
-    //~ if >= 26.2 '1, 10' -> '1..10'
-    private val maxDelay by NumberSetting("Maximum delay", 3, 1, 10, unit = "ticks", desc = "The maximum delay for swapping.")
+    private val minDelay by NumberSetting("Minimum delay", 1, 1..5, unit = "ticks", desc = "The minimum delay for swapping.")
+    private val maxDelay by NumberSetting("Maximum delay", 3, 1..10, unit = "ticks", desc = "The maximum delay for swapping.")
     private val swapBack by BooleanSetting("Swap back", false, desc = "Whether to swap back to the original item.")
-    //~ if >= 26.2 '1, 5' -> '1..5'
-    private val minSB by NumberSetting("Min swap back delay", 1, 1, 5, unit = "ticks", desc = "The minimum delay for swapping back.").withDependency { swapBack }
-    //~ if >= 26.2 '1, 10' -> '1..10'
-    private val maxSB by NumberSetting("Max swap back delay", 2, 1, 10, unit = "ticks", desc = "The maximum delay for swapping back.").withDependency { swapBack }
+    private val minSB by NumberSetting("Min swap back delay", 1, 1..5, unit = "ticks", desc = "The minimum delay for swapping back.").withDependency { swapBack }
+    private val maxSB by NumberSetting("Max swap back delay", 2, 1..10, unit = "ticks", desc = "The maximum delay for swapping back.").withDependency { swapBack }
 
     private val set = setOf("SUPERBOOM_TNT", "INFINITE_SUPERBOOM_TNT")
     private var tick = -1

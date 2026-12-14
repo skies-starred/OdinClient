@@ -7,6 +7,7 @@ import com.odtheking.odin.events.*
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.Colors
+import com.odtheking.odin.utils.render.BoxStyle
 import com.odtheking.odin.utils.render.drawStyledBox
 import com.odtheking.odin.utils.renderBoundingBox
 import foo.starred.kontext.abstraction.client.extension.client
@@ -17,8 +18,7 @@ import foo.starred.odinclient.utils.RotationUtils
 import foo.starred.odinclient.utils.leftClick
 import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.Entity
-//~ if >= 26.2 'EntityType' -> 'EntityTypes'
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.monster.skeleton.Skeleton
 import net.minecraft.world.entity.monster.skeleton.WitherSkeleton
@@ -32,9 +32,6 @@ import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.sqrt
 
-//? if >= 26.2
-//import com.odtheking.odin.utils.render.BoxStyle
-
 object AutoDojo : Module(
     name = "Auto Dojo (!!!)",
     description = "Automatically completes Hypixel SkyBlock dojo tests",
@@ -43,15 +40,12 @@ object AutoDojo : Module(
     private val hover by BooleanSetting("HOVER HERE!!!", true, "Use at your own risk.")
 
     private val enableControl by BooleanSetting("Enable Control", true, desc = "Automatically aim at skeleton in Test of Control")
-    //~ if >= 26.2 '1.0, 20.0' -> '1.0..20.0'
-    private val controlPredictionTicks by NumberSetting("Control Prediction Ticks", 5.0, 1.0, 20.0, 1.0, desc = "How many ticks ahead to predict skeleton movement")
+    private val controlPredictionTicks by NumberSetting("Control Prediction Ticks", 5.0, 1.0..20.0, 1.0, desc = "How many ticks ahead to predict skeleton movement")
     private val enableMastery by BooleanSetting("Enable Mastery", true, desc = "Automatically shoot blocks in Test of Mastery")
-    //~ if >= 26.2 '0.0, 2000.0' -> '0.0..2000.0'
-    private val masteryShootDelay by NumberSetting("Mastery Shoot Delay (ms)", 600.0, 0.0, 2000.0, 50.0, desc = "Time remaining on yellow block before shooting")
+    private val masteryShootDelay by NumberSetting("Mastery Shoot Delay (ms)", 600.0, 0.0..2000.0, 50.0, desc = "Time remaining on yellow block before shooting")
     private val enableDiscipline by BooleanSetting("Enable Discipline", true, desc = "Automatically switch swords in Test of Discipline")
     private val disciplineAutoAttack by BooleanSetting("Discipline Auto Attack", true, desc = "Automatically attack mobs in Test of Discipline")
-    //~ if >= 26.2 '"Filled", listOf("Filled", "Outline", "Filled Outline")' -> 'BoxStyle.FILLED'
-    private val renderStyle by SelectorSetting("Render Style", "Filled", listOf("Filled", "Outline", "Filled Outline"), desc = "Style of the box.")
+    private val renderStyle by SelectorSetting("Render Style", BoxStyle.FILLED, desc = "Style of the box.")
 
     private var dojoType = DojoType.NONE
     private var targetSkeleton: Entity? = null
@@ -118,8 +112,7 @@ object AutoDojo : Module(
             }
         }
 
-        //~ if >= 26.2 'RenderEvent.Extract' -> 'RenderExtractEvent'
-        on<RenderEvent.Extract> {
+        on<RenderExtractEvent> {
             if (dojoType == DojoType.NONE) return@on
 
             // Render control target
@@ -164,8 +157,7 @@ object AutoDojo : Module(
 
         // Find nearest wither skeleton (excluding decoys with redstone helmet)
         for (entity in level.entitiesForRendering()) {
-            //~ if >= 26.2 'EntityType' -> 'EntityTypes'
-            if (entity is WitherSkeleton || (entity is Skeleton && entity.type == EntityType.WITHER_SKELETON)) {
+            if (entity is WitherSkeleton || (entity is Skeleton && entity.type == EntityTypes.WITHER_SKELETON)) {
                 skeletonsFound++
                 if (entity.getItemBySlot(EquipmentSlot.HEAD).item == Items.REDSTONE_BLOCK) continue
 
@@ -202,8 +194,7 @@ object AutoDojo : Module(
         // Clean up expired blocks and verify blocks still exist
         masteryBlocks.removeAll { block ->
             if (block.expiryTime < now) return@removeAll true
-            //~ if >= 26.2 'YELLOW_WOOL' -> 'WOOL.yellow()'
-            level.getBlockState(BlockPos(block.x, block.y, block.z)).block != Blocks.YELLOW_WOOL
+            level.getBlockState(BlockPos(block.x, block.y, block.z)).block != Blocks.WOOL.yellow()
         }
 
         // Handle redrawing sequence (2 ticks delay)
@@ -307,8 +298,7 @@ object AutoDojo : Module(
                     val pos = playerPos.offset(x, y, z)
                     val dist = sqrt((x * x + z * z).toDouble())
                     if (dist > 25) continue
-                    //~ if >= 26.2 'YELLOW_WOOL' -> 'WOOL.yellow()'
-                    if (level.getBlockState(pos).block != Blocks.YELLOW_WOOL) continue
+                    if (level.getBlockState(pos).block != Blocks.WOOL.yellow()) continue
 
                     val isDuplicate = masteryBlocks.any { it.x == pos.x && it.z == pos.z && it.color == "yellow" }
                     if (!isDuplicate) masteryBlocks.add(MasteryBlock(pos.x, pos.y, pos.z, "yellow", now + 3500))

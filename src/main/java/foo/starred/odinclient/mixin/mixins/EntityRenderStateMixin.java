@@ -1,10 +1,10 @@
 package foo.starred.odinclient.mixin.mixins;
 
+import foo.starred.odinclient.accessors.EntityRenderStateAccessor;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
-import foo.starred.odinclient.accessors.EntityRenderStateAccessor;
 
 @Mixin(EntityRenderState.class)
 public class EntityRenderStateMixin implements EntityRenderStateAccessor {

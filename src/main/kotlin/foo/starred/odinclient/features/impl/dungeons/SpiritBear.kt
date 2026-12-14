@@ -34,8 +34,7 @@
 
 package foo.starred.odinclient.features.impl.dungeons
 
-//~ if >= 26.2 'Setting' -> 'RenderableSetting'
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.ColorSetting
 import com.odtheking.odin.clickgui.settings.impl.SelectorSetting
@@ -44,6 +43,7 @@ import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.Colors
 import com.odtheking.odin.utils.addVec
+import com.odtheking.odin.utils.render.BoxStyle
 import com.odtheking.odin.utils.render.drawStyledBox
 import com.odtheking.odin.utils.render.textDim
 import com.odtheking.odin.utils.renderBoundingBox
@@ -56,9 +56,6 @@ import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.level.block.Blocks
 
-//? if >= 26.2
-//import com.odtheking.odin.utils.render.BoxStyle
-
 object SpiritBear : Module(
     name = "Spirit Bear (C)",
     description = "Utilities for Spirit Bear in floor 4.",
@@ -66,8 +63,7 @@ object SpiritBear : Module(
 ) {
     private val highlightSpirit by BooleanSetting("Highlight Bear", false, desc = "Highlights the spirit bear")
     private val color by ColorSetting("Highlight color", Colors.WHITE, true, desc = "The color of the highlight.").withDependency { highlightSpirit }
-    //~ if >= 26.2 '"Outline", listOf("Filled", "Outline", "Filled Outline")' -> 'BoxStyle.OUTLINE'
-    private val renderStyle by SelectorSetting("Render Style", "Outline", listOf("Filled", "Outline", "Filled Outline"), desc = "Style of the box.").withDependency { highlightSpirit }
+    private val renderStyle by SelectorSetting("Render Style", BoxStyle.OUTLINE, desc = "Style of the box.").withDependency { highlightSpirit }
     private val tracer by BooleanSetting("Show Tracer", true, desc = "Draws a tracer to the spirit bear").withDependency { highlightSpirit }
     private val depthCheck by BooleanSetting("Depth Check", false, desc = "Disable to enable ESP").withDependency { highlightSpirit }
 
@@ -121,8 +117,7 @@ object SpiritBear : Module(
             if (entity?.isAlive == false) entity = null
         }
 
-        //~ if >= 26.2 'RenderEvent.Extract' -> 'RenderExtractEvent'
-        on<RenderEvent.Extract> {
+        on<RenderExtractEvent> {
             if (!DungeonUtils.isFloor(4) || !DungeonUtils.inBoss || !highlightSpirit) return@on
             entity?.let {
                 drawStyledBox(it.renderBoundingBox, color, renderStyle, depthCheck)

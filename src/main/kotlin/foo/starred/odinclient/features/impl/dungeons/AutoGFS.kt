@@ -34,8 +34,7 @@
 
 package foo.starred.odinclient.features.impl.dungeons
 
-//~ if >= 26.2 'Setting' -> 'RenderableSetting'
-import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
+import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
 import com.odtheking.odin.events.MessageEvent
@@ -68,8 +67,7 @@ object AutoGFS : Module(
 
     private val refillOnDungeonStart by BooleanSetting("Refill on Dungeon Start", true, desc = "Refill when a dungeon starts.")
     private val refillOnTimer by BooleanSetting("Refill on Timer", false, desc = "Refill on a timed interval.")
-    //~ if >= 26.2 '1, 60' -> '1..60'
-    private val timerIncrements by NumberSetting("Timer Increments", 5, 1, 60, 1, desc = "The interval in which to refill.", unit = "s").withDependency { refillOnTimer }
+    private val timerIncrements by NumberSetting("Timer Increments", 5, 1..60, 1, desc = "The interval in which to refill.", unit = "s").withDependency { refillOnTimer }
 
     private val refillPearl by BooleanSetting("Refill Pearl", true, desc = "Refill ender pearls.")
     private val refillJerry by BooleanSetting("Refill Jerry", true, desc = "Refill inflatable jerrys.")

@@ -59,12 +59,9 @@ object AutoSell : Module(
     category = OdinClientCategory.CHEATS
 ) {
     private val sellList by ListSetting("Sell list", mutableSetOf<String>())
-    //~ if >= 26.2 '2, 10' -> '2..10'
-    private val delay by NumberSetting("Delay", 6, 2, 10, 1, desc = "The delay between each sell action.", unit = " ticks")
-    //~ if >= 26.2 '0, 5' -> '0..5'
-    private val randomization by NumberSetting("Randomization", 1, 0, 5, 1, desc = "Random delay variance", unit = " ticks")
-    //~ if >= 26.2 '"Shift", options = listOf("Shift", "Middle", "Left")' -> 'ClickType.Shift'
-    private val clickType1 by SelectorSetting("Click Type", "Shift", options = listOf("Shift", "Middle", "Left"), desc = "The type of click to use when selling items.")
+    private val delay by NumberSetting("Delay", 6, 2..10, 1, desc = "The delay between each sell action.", unit = " ticks")
+    private val randomization by NumberSetting("Randomization", 1, 0..5, 1, desc = "Random delay variance", unit = " ticks")
+    private val clickType1 by SelectorSetting("Click Type", ClickType.Shift, desc = "The type of click to use when selling items.")
     private val addDefaults by ActionSetting("Add defaults", desc = "Add default dungeon items to the auto sell list.") {
         sellList.addAll(defaultItems)
         modMessage("§aAdded default items to auto sell list")
@@ -162,8 +159,7 @@ object AutoSell : Module(
 
     private val blacklist = listOf("skeleton master chestplate")
 
-    //? if >= 26.2 {
-    /*private enum class ClickType(val input: ContainerInput) {
+    private enum class ClickType(val input: ContainerInput) {
         Shift(ContainerInput.QUICK_MOVE),
         Middle(ContainerInput.CLONE),
         Left(ContainerInput.PICKUP);
@@ -172,5 +168,4 @@ object AutoSell : Module(
             return input
         }
     }
-    *///? }
 }

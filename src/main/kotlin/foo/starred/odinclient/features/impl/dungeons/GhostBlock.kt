@@ -32,11 +32,7 @@ object GhostBlock : Module(
         Blocks.ACACIA_DOOR, Blocks.BIRCH_DOOR, Blocks.DARK_OAK_DOOR, Blocks.JUNGLE_DOOR, Blocks.OAK_DOOR, Blocks.SPRUCE_DOOR, Blocks.MANGROVE_DOOR, Blocks.CHERRY_DOOR, Blocks.BAMBOO_DOOR, Blocks.CRIMSON_DOOR, Blocks.WARPED_DOOR, Blocks.IRON_DOOR,
         Blocks.ANVIL, Blocks.CHIPPED_ANVIL, Blocks.DAMAGED_ANVIL,
         Blocks.BEACON,
-        //? if >= 26.2 {
-        /*Blocks.BED.white(), Blocks.BED.orange(), Blocks.BED.magenta(), Blocks.BED.lightBlue(), Blocks.BED.yellow(), Blocks.BED.lime(), Blocks.BED.pink(), Blocks.BED.gray(), Blocks.BED.lightGray(), Blocks.BED.cyan(), Blocks.BED.purple(), Blocks.BED.blue(), Blocks.BED.brown(), Blocks.BED.green(), Blocks.BED.red(), Blocks.BED.black(),
-        *///? } else {
-        Blocks.WHITE_BED, Blocks.ORANGE_BED, Blocks.MAGENTA_BED, Blocks.LIGHT_BLUE_BED, Blocks.YELLOW_BED, Blocks.LIME_BED, Blocks.PINK_BED, Blocks.GRAY_BED, Blocks.LIGHT_GRAY_BED, Blocks.CYAN_BED, Blocks.PURPLE_BED, Blocks.BLUE_BED, Blocks.BROWN_BED, Blocks.GREEN_BED, Blocks.RED_BED, Blocks.BLACK_BED,
-        //? }
+        Blocks.BED.white(), Blocks.BED.orange(), Blocks.BED.magenta(), Blocks.BED.lightBlue(), Blocks.BED.yellow(), Blocks.BED.lime(), Blocks.BED.pink(), Blocks.BED.gray(), Blocks.BED.lightGray(), Blocks.BED.cyan(), Blocks.BED.purple(), Blocks.BED.blue(), Blocks.BED.brown(), Blocks.BED.green(), Blocks.BED.red(), Blocks.BED.black(),
         Blocks.BREWING_STAND,
         Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM,
         Blocks.CHEST, Blocks.TRAPPED_CHEST, Blocks.ENDER_CHEST,

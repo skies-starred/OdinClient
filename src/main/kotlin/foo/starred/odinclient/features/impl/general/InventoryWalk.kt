@@ -27,8 +27,7 @@ object InventoryWalk : Module(
     description = "Use at your own risk! Only allows movement when not clicking.",
     category = OdinClientCategory.CHEATS
 ) {
-    //~ if >= 26.2 '1, 500' -> '1..500'
-    private val ping by NumberSetting("Ping", 200, 1, 500, unit = "ms", desc = "The ping to use for checks.")
+    private val ping by NumberSetting("Ping", 200, 1..500, unit = "ms", desc = "The ping to use for checks.")
 
     private var clicked = false
     private var clickTime = 0L
