@@ -30,7 +30,6 @@ dependencies {
     implementation(lib["fabric-api"])
     implementation(libs.fabric.loader)
     implementation(libs.fabric.language.kotlin)
-    implementation(libs.lwjgl.nanovg)
     implementation(libs.commodore)
 
     shadow(libs.kbus)

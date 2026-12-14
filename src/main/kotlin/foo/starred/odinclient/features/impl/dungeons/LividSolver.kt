@@ -66,6 +66,21 @@ object LividSolver : Module(
     private val woolLocation = BlockPos(5, 108, 43)
     private var currentLivid = Livid.HOCKEY
 
+    //? if >= 26.3 {
+    /*private val hud by TextHUD("Invulnerability Timer", "Shows time remaining on Livid's invulnerability.", example = {
+        "§aLivid: 390"
+    }) {
+        if (!DungeonUtils.inBoss || !DungeonUtils.isFloor(5) || invulnTime <= 0) return@TextHUD null
+
+        val color = when {
+            invulnTime > 260 -> "§a"
+            invulnTime > 130 -> "§e"
+            else -> "§c"
+        }
+
+        "${color}Livid: ${invulnTime}t"
+    }
+    *///? } else {
     private val hud by HUD("Invulnerability Timer", "Shows time remaining on Livid's invulnerability.") { example ->
         if (!example && (!DungeonUtils.inBoss || !DungeonUtils.isFloor(5) || invulnTime <= 0)) return@HUD 0 to 0
         val time = if (example) 390 else invulnTime
@@ -76,6 +91,7 @@ object LividSolver : Module(
         }
         textDim("${color}Livid: ${time}t ", 0, 0)
     }
+    //? }
 
     private var invulnTime = 0
     private val lividStartRegex = Regex("^\\[BOSS] Livid: Welcome, you've arrived right on time\\. I am Livid, the Master of Shadows\\.$")

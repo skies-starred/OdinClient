@@ -59,8 +59,10 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.ambient.Bat
 import net.minecraft.world.entity.boss.wither.WitherBoss
 import net.minecraft.world.entity.decoration.ArmorStand
-import net.minecraft.world.entity.monster.EnderMan
 import net.minecraft.world.entity.player.Player
+
+//~ if >= 26.3 'EnderMan' -> 'Enderman'
+import net.minecraft.world.entity.monster.EnderMan
 
 object Highlight : Module(
     name = "Highlight (C)",

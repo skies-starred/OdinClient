@@ -67,6 +67,20 @@ object SpiritBear : Module(
     private val tracer by BooleanSetting("Show Tracer", true, desc = "Draws a tracer to the spirit bear").withDependency { highlightSpirit }
     private val depthCheck by BooleanSetting("Depth Check", false, desc = "Disable to enable ESP").withDependency { highlightSpirit }
 
+    //? if >= 26.3 {
+    /*private val hud by TextHUD(name, "Displays the current state of Spirit Bear in the HUD.", false, example = {
+        "§e1.45s"
+    }) {
+        when {
+            !DungeonUtils.isFloor(4) || !DungeonUtils.inBoss -> null
+            timer < 0 -> "§d$kills/$maxKills"
+            timer > 0 -> "§e${(timer / 20f).toFixed()}s"
+            else -> "§aAlive!"
+        }?.let { text ->
+            "§6Spirit Bear: $text"
+        }
+    }
+    *///? } else {
     private val hud by HUD(name, "Displays the current state of Spirit Bear in the HUD.", false) { example ->
         when {
             example -> "§e1.45s"
@@ -78,6 +92,7 @@ object SpiritBear : Module(
             textDim("§6Spirit Bear: $text", 0, 0, Colors.WHITE)
         } ?: (0 to 0)
     }
+    //? }
 
     private inline val blockLocations get() = if (DungeonUtils.floor?.isMM == true) m4BlockLocations else f4BlockLocations
     private inline val maxKills get() = if (DungeonUtils.floor?.isMM == true) 30 else 25

@@ -54,10 +54,19 @@ object BreakerHelper : Module(
 
     private val preventMiningSecrets by BooleanSetting("Prevent mining secrets", true, desc = "Prevents you from mining blocks classified as secrets.")
     private val onlyWhenFatigue by BooleanSetting("Insta-mine when fatigue", true, desc = "Insta-mine blocks (ZPDB) when mining fatigue is applied.")
+    //? if >= 26.3 {
+    /*private val hud by TextHUD("Display charges", "Shows the amount of charges left in your Dungeon Breaker.", true, example = {
+        "§e17§7/§e20§c⸕"
+    }) {
+        if (max == 0 || !DungeonUtils.inDungeons) null
+        else "§e$charges§7/§e$max§c⸕"
+    }
+    *///? } else {
     private val hud by HUD("Display charges", "Shows the amount of charges left in your Dungeon Breaker.", true) {
         if (!it && (max == 0 || !DungeonUtils.inDungeons)) 0 to 0
         else textDim("§e${if (it) 17 else charges}§7/§e${if (it) 20 else max}§c⸕", 0, 0, Colors.WHITE)
     }
+    //?}
 
     init {
         on<InteractEvent.HitBlock> {
