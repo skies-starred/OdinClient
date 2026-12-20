@@ -13,6 +13,7 @@ import foo.starred.odinclient.api.storage.JsonStore
 import foo.starred.odinclient.events.dispatcher.FabricEventDispatcher
 import foo.starred.odinclient.features.ImportantFeature
 import foo.starred.odinclient.features.ModSettings
+import foo.starred.odinclient.features.MoveToIonic
 import foo.starred.odinclient.features.impl.dungeons.*
 import foo.starred.odinclient.features.impl.floor7.AutoTerms
 import foo.starred.odinclient.features.impl.floor7.FuckDiorite
@@ -30,7 +31,7 @@ object OdinClient : ClientModInitializer {
         CloseChest, AutoAbilities, FuckDiorite, SecretHitboxes, BreakerHelper, LividSolver, SpiritBear, TriggerBot,
         Highlight, AutoClicker, EscrowFix, AutoGFS, QueueTerms, AutoTerms, Trajectories, AutoSell, SimonSays,
         InventoryWalk, FarmKeys, AutoExperiments, EtherwarpHelper, GhostBlock, WorldScanner, AutoDojo, CheaterWardrobe,
-        CameraHelper, ModSettings, AutoSuperboom, Ghosts, NoGlow, AutoHarp, DoorHighlight, CheaterMap
+        CameraHelper, ModSettings, AutoSuperboom, Ghosts, NoGlow, AutoHarp, DoorHighlight, CheaterMap, MoveToIonic
     )
 
     private val main: JsonStore = JsonStore("main")
